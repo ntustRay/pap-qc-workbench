@@ -13,6 +13,7 @@ const asJson=value=>JSON.stringify(value).replaceAll("<","\\u003c");
 let html=await read("../dist/index.html");
 html=html.replace(/<meta http-equiv="Content-Security-Policy"[^>]+>/,'<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\' blob:; style-src \'unsafe-inline\'; img-src data:; connect-src \'none\'; worker-src blob:; object-src \'none\'; base-uri \'none\'; form-action \'none\'">');
 html=html.replace('<link rel="icon" type="image/svg+xml" href="./favicon.svg">',`<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,${encodeURIComponent(await read("../dist/favicon.svg"))}">`);
+html=html.replace('<link rel="stylesheet" href="./vendor/micro-cues/ui.css">',`<style>${await read("../dist/vendor/micro-cues/ui.css")}</style>`);
 html=html.replace('<link rel="stylesheet" href="./styles.css">',`<style>${await read("../dist/styles.css")}</style>`);
 html=html.replace('<script type="module" src="./app.js"></script>',`<script type="application/json" id="embedded-rules">${asJson(rules)}</script>\n<script type="application/json" id="embedded-samples">${asJson(samples)}</script>\n<script type="text/plain" id="embedded-worker">${worker.replace(/<\/script/gi,"<\\/script")}</script>\n<script type="module">${script.replace(/<\/script/gi,"<\\/script")}</script>`);
 await mkdir(new URL("../artifacts/",import.meta.url),{recursive:true});

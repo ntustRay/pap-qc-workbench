@@ -24,6 +24,7 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "PAP 品管工作台", "url": "https://ntustray.github.io/pap-qc-workbench/", "description": "PAP 子宮頸抹片品質管制：Excel、CSV 匯入，PAS 與 PATH 本機比對、五頁統計報告、個案清冊與中文規則編輯。", "image": "https://ntustray.github.io/mr-blog/og/pap-qc-01-versioned-rules.webp", "inLanguage": "zh-Hant", "@id": "https://ntustray.github.io/mr-blog/series/pap-qc/#product", "subjectOf": {"@id": "https://ntustray.github.io/mr-blog/series/pap-qc/"}}</script>
   <title>PAP 品管工作台</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./vendor/micro-cues/ui.css">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -47,7 +48,7 @@
       <div class="sidebar-bottom"><span class="local-indicator"></span><div>資料留在此裝置<small>靜態網頁・本機運算</small></div><span data-icon="shield"></span></div>
     </aside>
     <div class="workspace">
-      <header class="topbar"><span class="breadcrumb">品質管制<span>/</span><strong id="current-view">建立比對</strong></span><div class="top-actions"><span class="local-pill"><span></span>本機模式</span><button id="privacy-toggle" class="icon-button" type="button" aria-label="顯示個案姓名與完整識別碼" title="切換個案去識別顯示" aria-pressed="true" data-icon="eye"></button></div></header>
+      <header class="topbar"><span class="breadcrumb">品質管制<span>/</span><strong id="current-view">建立比對</strong></span><div class="top-actions"><span class="local-pill"><span></span>本機模式</span><button id="privacy-toggle" class="mc-button icon-button" type="button" aria-label="顯示個案姓名與完整識別碼" title="切換個案去識別顯示" aria-pressed="true" data-icon="eye"></button></div></header>
       <main id="main" tabindex="-1"><div class="loading-state">正在載入工作台…</div></main>
       <footer class="app-footer"><span>PAP 品管工作台</span><span>規則與結果皆可追溯<span class="footer-dot">·</span><span id="footer-version">載入中</span></span></footer>
     </div>
